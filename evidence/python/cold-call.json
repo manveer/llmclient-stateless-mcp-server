@@ -1,0 +1,68 @@
+{
+  "request": {
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "lookup_service",
+      "Authorization": "Bearer <redacted>"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "lookup_service",
+        "arguments": {
+          "service": "payments"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "server": "BaseHTTP/0.6 Python/3.11.3, uvicorn",
+      "date": "Tue, 22 Dec 2026 07:03:02 GMT, Tue, 22 Dec 2026 07:03:02 GMT",
+      "content-type": "application/json",
+      "x-instance-id": "a",
+      "content-length": "487"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "text": "{\"service\":\"payments\",\"environment\":\"production\",\"status\":\"degraded\",\"runbook_url\":\"https://example.com/runbooks/payments\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "resultType": "complete",
+        "structuredContent": {
+          "service": "payments",
+          "environment": "production",
+          "status": "degraded",
+          "runbook_url": "https://example.com/runbooks/payments"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "Service checks",
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  }
+}

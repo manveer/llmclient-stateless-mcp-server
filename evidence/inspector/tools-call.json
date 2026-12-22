@@ -1,0 +1,9 @@
+{
+  "method": "tools/call",
+  "exit_code": 0,
+  "stdout": "{\n  \"_meta\": {\n    \"io.modelcontextprotocol/serverInfo\": {\n      \"name\": \"Service checks\",\n      \"version\": \"1.0.0\"\n    }\n  },\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\\\"service\\\":\\\"payments\\\",\\\"environment\\\":\\\"staging\\\",\\\"status\\\":\\\"operational\\\",\\\"runbook_url\\\":\\\"https://example.com/runbooks/payments\\\"}\"\n    }\n  ],\n  \"structuredContent\": {\n    \"service\": \"payments\",\n    \"environment\": \"staging\",\n    \"status\": \"operational\",\n    \"runbook_url\": \"https://example.com/runbooks/payments\"\n  },\n  \"isError\": false\n}\n",
+  "stderr": "",
+  "inspector": "2.20.0",
+  "node": "v26.12.1",
+  "protocol_era": "modern"
+}

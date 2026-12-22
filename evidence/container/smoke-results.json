@@ -1,0 +1,247 @@
+{
+  "checked_at_utc": "2026-12-22T07:07:09.684270+00:00",
+  "image_id": "sha256:3d45d58b2aa5e80b8d94e29bf32537fdbc6c3c5592e401b56eba9d46350ff7ec",
+  "base_image": "python:3.13.14-slim-bookworm@sha256:67a1e1f215ccda113cfc024e8639049257e88f273898f595b61476d128d387e8",
+  "container_architecture": "arm64",
+  "remote_deployed": false,
+  "tests": [
+    {
+      "case": "local-container",
+      "remote_deployed": false,
+      "render_simulation": false,
+      "health": {
+        "status": 200,
+        "headers": {
+          "date": "Tue, 22 Dec 2026 07:07:05 GMT",
+          "server": "uvicorn",
+          "content-length": "44",
+          "content-type": "application/json",
+          "x-instance-id": "container-smoke",
+          "Connection": "close"
+        },
+        "body": {
+          "status": "ok",
+          "instance": "container-smoke"
+        }
+      },
+      "first_mcp_request": {
+        "preceding_mcp_requests": 0,
+        "headers": {
+          "Host": "127.0.0.1:59109",
+          "Authorization": "Bearer [REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "MCP-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_service"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_service",
+            "arguments": {
+              "service": "payments"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "container-smoke",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "date": "Tue, 22 Dec 2026 07:07:05 GMT",
+            "server": "uvicorn",
+            "content-length": "487",
+            "content-type": "application/json",
+            "x-instance-id": "container-smoke",
+            "Connection": "close"
+          },
+          "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"service\":\"payments\",\"environment\":\"production\",\"status\":\"degraded\",\"runbook_url\":\"https://example.com/runbooks/payments\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "resultType": "complete",
+              "structuredContent": {
+                "service": "payments",
+                "environment": "production",
+                "status": "degraded",
+                "runbook_url": "https://example.com/runbooks/payments"
+              },
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "Service checks",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "missing_auth": {
+        "status": 401,
+        "headers": {
+          "date": "Tue, 22 Dec 2026 07:07:05 GMT",
+          "server": "uvicorn",
+          "content-type": "application/json",
+          "content-length": "74",
+          "www-authenticate": "Bearer resource_metadata=\"http://127.0.0.1:59109/.well-known/oauth-protected-resource/mcp\"",
+          "x-instance-id": "container-smoke",
+          "Connection": "close"
+        },
+        "body": {
+          "error": "invalid_token",
+          "error_description": "Authentication required"
+        }
+      },
+      "runtime": {
+        "python": "3.13.14",
+        "mcp": "2.4.0",
+        "uvicorn": "0.58.0",
+        "starlette": "1.11.2",
+        "uid": 10001,
+        "architecture": "aarch64"
+      },
+      "passed": true
+    },
+    {
+      "case": "render-environment-simulation",
+      "remote_deployed": false,
+      "render_simulation": true,
+      "health": {
+        "status": 200,
+        "headers": {
+          "date": "Tue, 22 Dec 2026 07:07:08 GMT",
+          "server": "uvicorn",
+          "content-length": "44",
+          "content-type": "application/json",
+          "x-instance-id": "container-smoke",
+          "Connection": "close"
+        },
+        "body": {
+          "status": "ok",
+          "instance": "container-smoke"
+        }
+      },
+      "first_mcp_request": {
+        "preceding_mcp_requests": 0,
+        "headers": {
+          "Host": "llmclient-local-render-simulation.onrender.com",
+          "Authorization": "Bearer [REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "MCP-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_service"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_service",
+            "arguments": {
+              "service": "payments"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "container-smoke",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        },
+        "response": {
+          "status": 200,
+          "headers": {
+            "date": "Tue, 22 Dec 2026 07:07:08 GMT",
+            "server": "uvicorn",
+            "content-length": "487",
+            "content-type": "application/json",
+            "x-instance-id": "container-smoke",
+            "Connection": "close"
+          },
+          "body": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"service\":\"payments\",\"environment\":\"production\",\"status\":\"degraded\",\"runbook_url\":\"https://example.com/runbooks/payments\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "resultType": "complete",
+              "structuredContent": {
+                "service": "payments",
+                "environment": "production",
+                "status": "degraded",
+                "runbook_url": "https://example.com/runbooks/payments"
+              },
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "Service checks",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "missing_auth": {
+        "status": 401,
+        "headers": {
+          "date": "Tue, 22 Dec 2026 07:07:08 GMT",
+          "server": "uvicorn",
+          "content-type": "application/json",
+          "content-length": "74",
+          "www-authenticate": "Bearer resource_metadata=\"https://llmclient-local-render-simulation.onrender.com/.well-known/oauth-protected-resource/mcp\"",
+          "x-instance-id": "container-smoke",
+          "Connection": "close"
+        },
+        "body": {
+          "error": "invalid_token",
+          "error_description": "Authentication required"
+        }
+      },
+      "unapproved_host": {
+        "status": 421,
+        "headers": {
+          "date": "Tue, 22 Dec 2026 07:07:08 GMT",
+          "server": "uvicorn",
+          "content-length": "19",
+          "x-instance-id": "container-smoke",
+          "Connection": "close"
+        },
+        "body": "Invalid Host header"
+      },
+      "runtime": {
+        "python": "3.13.14",
+        "mcp": "2.4.0",
+        "uvicorn": "0.58.0",
+        "starlette": "1.11.2",
+        "uid": 10001,
+        "architecture": "aarch64"
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,25 @@
+# A single free demonstration service, with no persistent disk or paid datastore.
+# Secrets are entered during Blueprint creation, never committed here.
+services:
+  - type: web
+    name: llmclient-stateless-mcp-demo
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: MCP_DEMO_TOKEN
+        sync: false
+      - key: MCP_STATE_KEY
+        sync: false
+      - key: PORT
+        value: "10000"
+      - key: CHECK_DB
+        value: /tmp/service-checks.sqlite3
+      - key: LEGACY_STATELESS
+        value: "1"
+      - key: JSON_RESPONSE
+        value: "1"

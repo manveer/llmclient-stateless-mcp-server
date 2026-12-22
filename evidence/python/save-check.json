@@ -1,0 +1,65 @@
+{
+  "request": {
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "save_check",
+      "Authorization": "Bearer <redacted>"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "save_check",
+        "arguments": {
+          "service": "payments"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "server": "BaseHTTP/0.6 Python/3.11.3, uvicorn",
+      "date": "Tue, 22 Dec 2026 07:03:02 GMT, Tue, 22 Dec 2026 07:03:01 GMT",
+      "content-type": "application/json",
+      "x-instance-id": "b",
+      "content-length": "331"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "text": "{\"check_id\":\"53c6a022-a4d0-47f5-ab3d-e2ce4055861d\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "resultType": "complete",
+        "structuredContent": {
+          "check_id": "53c6a022-a4d0-47f5-ab3d-e2ce4055861d"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "Service checks",
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "python": "3.11.3",
+  "mcp": "2.4.0",
+  "checks": {
+    "cold_call": {
+      "status": 200,
+      "no_initialize": true,
+      "no_session_header": true
+    },
+    "round_robin": [
+      "b",
+      "a",
+      "b",
+      "a"
+    ],
+    "shared_handle": {
+      "saved_by": "b",
+      "loaded_by": "a"
+    },
+    "owner_enforced": true,
+    "input_retry": {
+      "asked_by": "a",
+      "answered_by": "b",
+      "environment": "staging"
+    },
+    "missing-auth": {
+      "status": 401,
+      "body": {
+        "error": "invalid_token",
+        "error_description": "Authentication required"
+      }
+    },
+    "mismatched-method": {
+      "status": 400,
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "error": {
+          "code": -32020,
+          "message": "mcp-method header does not match the request body's method"
+        }
+      }
+    },
+    "missing-argument": {
+      "status": 200,
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "text": "Error executing tool lookup_service: 1 validation error for lookup_serviceArguments\nservice\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Service checks",
+              "version": "1.0.0"
+            }
+          }
+        }
+      }
+    },
+    "unknown-service": {
+      "status": 200,
+      "body": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "text": "Error executing tool lookup_service: Unknown service. Choose payments or search.",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Service checks",
+              "version": "1.0.0"
+            }
+          }
+        }
+      }
+    },
+    "stdio": {
+      "protocol_version": "2026-07-28",
+      "tool_schema": {
+        "name": "lookup_service",
+        "description": "Read the fixture status and runbook for payments or search.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "environment": {
+              "default": "production",
+              "enum": [
+                "staging",
+                "production"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "service"
+          ]
+        },
+        "outputSchema": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "result": {
+        "service": "payments",
+        "environment": "production",
+        "status": "degraded",
+        "runbook_url": "https://example.com/runbooks/payments"
+      }
+    },
+    "modern_sdk_client": {
+      "protocol_version": "2026-07-28",
+      "result": {
+        "service": "payments",
+        "environment": "staging",
+        "status": "operational",
+        "runbook_url": "https://example.com/runbooks/payments"
+      }
+    },
+    "legacy_sessionful_input": {
+      "protocol_version": "2025-11-25",
+      "result": {
+        "service": "payments",
+        "environment": "staging",
+        "status": "operational",
+        "runbook_url": "https://example.com/runbooks/payments"
+      }
+    },
+    "legacy_stateless_input_error": {
+      "class": "MCPError",
+      "message": "Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests."
+    },
+    "legacy_stateless_plain_call": {
+      "protocol_version": "2025-11-25",
+      "result": {
+        "service": "search",
+        "environment": "production",
+        "status": "operational",
+        "runbook_url": "https://example.com/runbooks/search"
+      }
+    }
+  }
+}

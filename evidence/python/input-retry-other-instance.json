@@ -1,0 +1,77 @@
+{
+  "request": {
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "lookup_with_input",
+      "Authorization": "Bearer <redacted>"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "lookup_with_input",
+        "arguments": {
+          "service": "payments"
+        },
+        "inputResponses": {
+          "server:ask_environment": {
+            "action": "accept",
+            "content": {
+              "environment": "staging"
+            }
+          }
+        },
+        "requestState": "v1.vH1T3N3QI2k9MhvzhjinFuNKMAHfpK5ZLIpOpP8w5C8MOIMWXQnVa8gd0slSt9LEK43OWoicFh2GqoGux1PWSVZ3SE8ZkFy1A3_UWN0oW3dpnM8euyGpovo1eNVASzd6IMuzurZ1K4d0VQVsVzobWg6R3lgdxMt6-RDn-bJj6P-akegjVxbPhaFOsWejm3cSQfNsYKd9DYJIKn9YZ4zyX4LByCV6twLZxG7Ddv_tSQa3PwCpzATHbdY7m0wF9Pt3TY5yZWmM8xJM1NpfM4aJROkDt3j6KdtLvjLY7P_EkywwKaC_hN5xyL1udUFjsVGmUwdXqXcp9Xd9QdcfXtP1LaQG-Vv-9pCPeBTrIw6veJO7Q2NhVJXQ2ggP3KQfr9JX-UVmfBugcgLJNOPrbYHzbDhKpSGBYK9xu4Qjigc",
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "server": "BaseHTTP/0.6 Python/3.11.3, uvicorn",
+      "date": "Tue, 22 Dec 2026 07:03:02 GMT, Tue, 22 Dec 2026 07:03:01 GMT",
+      "content-type": "application/json",
+      "x-instance-id": "b",
+      "content-length": "487"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "text": "{\"service\":\"payments\",\"environment\":\"staging\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/payments\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "resultType": "complete",
+        "structuredContent": {
+          "service": "payments",
+          "environment": "staging",
+          "status": "operational",
+          "runbook_url": "https://example.com/runbooks/payments"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "Service checks",
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  }
+}

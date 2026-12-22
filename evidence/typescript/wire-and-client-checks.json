@@ -1,0 +1,682 @@
+{
+  "runtime": "v26.7.0",
+  "evidence": [
+    {
+      "label": "tools/call",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer [LOCAL_TEST_VALUE_REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_service"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_service",
+            "arguments": {
+              "service": "payments"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "wire-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"service\":\"payments\",\"environment\":\"production\",\"status\":\"degraded\",\"runbook_url\":\"https://example.com/runbooks/payments\"}"
+              }
+            ],
+            "structuredContent": {
+              "service": "payments",
+              "environment": "production",
+              "status": "degraded",
+              "runbook_url": "https://example.com/runbooks/payments"
+            },
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 1
+        }
+      }
+    },
+    {
+      "label": "tools/list",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer [LOCAL_TEST_VALUE_REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/list"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "tools/list",
+          "params": {
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "wire-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "result": {
+            "tools": [
+              {
+                "name": "lookup_service",
+                "description": "Look up a service status and runbook in the selected environment.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "description": "Service name: payments or search."
+                    },
+                    "environment": {
+                      "default": "production",
+                      "type": "string",
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ]
+                },
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "openWorldHint": false
+                },
+                "outputSchema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "type": "string",
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "degraded",
+                        "operational"
+                      ]
+                    },
+                    "runbook_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "service",
+                    "environment",
+                    "status",
+                    "runbook_url"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ],
+            "resultType": "complete",
+            "ttlMs": 0,
+            "cacheScope": "private",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 2
+        }
+      }
+    },
+    {
+      "label": "tools/call",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer [LOCAL_TEST_VALUE_REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_service"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_service",
+            "arguments": {
+              "service": "payments",
+              "environment": "development"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "wire-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: Invalid arguments for tool lookup_service: environment: Invalid option: expected one of \"staging\"|\"production\""
+              }
+            ],
+            "isError": true,
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 3
+        }
+      }
+    },
+    {
+      "label": "tools/call",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer [LOCAL_TEST_VALUE_REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_service"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_service",
+            "arguments": {
+              "service": "billing"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "wire-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Unknown service. Choose payments or search."
+              }
+            ],
+            "isError": true,
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 4
+        }
+      }
+    },
+    {
+      "label": "tools/list",
+      "request": {
+        "headers": {
+          "Authorization": "Bearer [LOCAL_TEST_VALUE_REDACTED]",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 5,
+          "method": "tools/list",
+          "params": {
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "wire-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {}
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32020,
+            "message": "Bad Request: the request headers and body disagree: the body names method tools/list but the Mcp-Method header names tools/call",
+            "data": {
+              "mismatch": {
+                "header": "tools/call",
+                "body": "the body names method tools/list but the Mcp-Method header names tools/call"
+              }
+            }
+          },
+          "id": 5
+        }
+      }
+    },
+    {
+      "label": "missing-bearer",
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "Unauthorized"
+        }
+      }
+    },
+    {
+      "label": "disallowed-origin",
+      "response": {
+        "status": 403,
+        "body": {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32000,
+            "message": "Invalid Origin: attacker.example"
+          },
+          "id": null
+        }
+      }
+    },
+    {
+      "label": "sdk-modern-client",
+      "era": "modern",
+      "tools": {
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "service-catalogue",
+            "version": "1.0.0"
+          }
+        },
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "tools": [
+          {
+            "name": "lookup_service",
+            "description": "Look up a service status and runbook in the selected environment.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "description": "Service name: payments or search."
+                },
+                "environment": {
+                  "default": "production",
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          }
+        ]
+      },
+      "result": {
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "service-catalogue",
+            "version": "1.0.0"
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"service\":\"search\",\"environment\":\"staging\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/search\"}"
+          }
+        ],
+        "structuredContent": {
+          "service": "search",
+          "environment": "staging",
+          "status": "operational",
+          "runbook_url": "https://example.com/runbooks/search"
+        }
+      },
+      "sessionId": null
+    },
+    {
+      "label": "sdk-legacy-client",
+      "era": "legacy",
+      "tools": {
+        "tools": [
+          {
+            "name": "lookup_service",
+            "description": "Look up a service status and runbook in the selected environment.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "description": "Service name: payments or search."
+                },
+                "environment": {
+                  "default": "production",
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                }
+              },
+              "required": [
+                "service"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          }
+        ]
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"service\":\"search\",\"environment\":\"staging\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/search\"}"
+          }
+        ],
+        "structuredContent": {
+          "service": "search",
+          "environment": "staging",
+          "status": "operational",
+          "runbook_url": "https://example.com/runbooks/search"
+        }
+      },
+      "sessionId": null
+    },
+    {
+      "label": "sdk-modern-stdio-client",
+      "era": "modern",
+      "tools": {
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "service-catalogue",
+            "version": "1.0.0"
+          }
+        },
+        "ttlMs": 0,
+        "cacheScope": "private",
+        "tools": [
+          {
+            "name": "lookup_service",
+            "description": "Look up a service status and runbook in the selected environment.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "description": "Service name: payments or search."
+                },
+                "environment": {
+                  "default": "production",
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          }
+        ]
+      },
+      "result": {
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "service-catalogue",
+            "version": "1.0.0"
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"service\":\"payments\",\"environment\":\"production\",\"status\":\"degraded\",\"runbook_url\":\"https://example.com/runbooks/payments\"}"
+          }
+        ],
+        "structuredContent": {
+          "service": "payments",
+          "environment": "production",
+          "status": "degraded",
+          "runbook_url": "https://example.com/runbooks/payments"
+        }
+      }
+    }
+  ]
+}

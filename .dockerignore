@@ -1,0 +1,9 @@
+# Only deployment inputs enter the build context.
+*
+!Dockerfile
+!requirements-container.lock
+!container-entrypoint.sh
+!python/
+python/*
+!python/server.py
+!python/first_tool.py

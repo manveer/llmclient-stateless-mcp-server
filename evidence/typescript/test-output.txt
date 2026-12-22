@@ -1,0 +1,29 @@
+
+> llmclient-stateless-mcp-typescript@1.0.0 test
+> npm run build && node --test dist/test.js
+
+
+> llmclient-stateless-mcp-typescript@1.0.0 build
+> tsc
+
+MCP HTTP instance typescript-a listening on 59370
+▶ TypeScript twin: cold HTTP, errors and both protocol eras
+  ✔ a complete tools/call is the first MCP request (61.112583ms)
+  ✔ list returns the input and output schemas (21.183667ms)
+  ✔ invalid tool input produces a real error (11.99825ms)
+  ✔ unknown service produces an actionable tool error (4.510708ms)
+  ✔ routing header disagreement is rejected (3.87775ms)
+  ✔ missing bearer fails before MCP dispatch (1.536583ms)
+  ✔ a disallowed Origin is rejected (2.582875ms)
+  ✔ SDK modern client can list and call the same endpoint (62.208959ms)
+  ✔ SDK legacy client can list and call the same endpoint (41.419459ms)
+  ✔ SDK modern stdio client sees the same schema and default (348.359125ms)
+✔ TypeScript twin: cold HTTP, errors and both protocol eras (574.318292ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 767.573708
