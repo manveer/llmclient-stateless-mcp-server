@@ -8,11 +8,18 @@ The service data is a fixture: `payments` and `search` in staging or production.
 
 ## Start here
 
+```sh
+git clone https://github.com/manveer/llmclient-stateless-mcp-server.git
+cd llmclient-stateless-mcp-server/python
+```
+
 - [Python setup, local tool, HTTP, client and two-worker checks](python/README.md)
 - [TypeScript setup and HTTP/client checks](typescript/README.md)
 - [Container and Render deployment configuration](DEPLOYMENT.md)
 
 Python requires 3.11 or later. The local Python checks used CPython 3.11.3 and official `mcp[cli]==2.4.0`. The container checks used Python 3.13.14 with the same MCP release. The TypeScript checks used Node 26.7.0 and server/client packages 2.6.0. Inspector checks used Node 26.12.1 and Inspector 2.20.0. Dependencies are pinned in the supplied lock files.
+
+Run child README commands from their respective `python/` or `typescript/` directory. Docker commands run from the repository root. Container checks require a running Docker engine. Inspector 2.20.0 requires a patched Node release: `^22.23.4`, `^24.22.1` or `>=26.12.1`.
 
 ## What was verified
 

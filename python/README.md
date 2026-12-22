@@ -8,11 +8,12 @@ The fixture data is deliberately local; no actual infrastructure is queried or c
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
-.venv/bin/mcp dev first_tool.py
+.venv/bin/python inspect_local.py
 ```
 
-The Inspector launches `first_tool.py` over stdio. Call `lookup_service` with
-`{"service":"payments","environment":"production"}`.
+The SDK client launches `first_tool.py` over stdio, prints its schema and calls
+`lookup_service` with `{"service":"payments"}`. The default environment is
+production, so the fixture result has status `degraded`.
 Logs belong on stderr; stdout is the stdio protocol channel.
 `requirements.lock` reproduces the tested dependency set; `requirements.txt`
 contains the direct SDK pin if a project manages its own dependency lock.
