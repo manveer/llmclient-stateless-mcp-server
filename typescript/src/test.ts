@@ -15,6 +15,7 @@ const meta = {
 
 test('TypeScript twin: cold HTTP, errors and both protocol eras', async (t) => {
   process.env.MCP_DEMO_TOKEN = 'local-test-only';
+  process.env.MCP_STATE_KEY = 'ab'.repeat(32);
   process.env.PORT = '0';
   process.env.INSTANCE_ID = 'typescript-a';
   const http = startHttp();
@@ -103,7 +104,7 @@ test('TypeScript twin: cold HTTP, errors and both protocol eras', async (t) => {
           assert.equal(client.getProtocolEra(), mode);
           const tools = await client.listTools();
           const result = await client.callTool({ name: 'lookup_service', arguments: { service: 'search', environment: 'staging' } });
-          assert.equal(tools.tools.length, 1);
+          assert.equal(tools.tools.length, 4);
           assert.equal((result.structuredContent as Record<string, unknown>)?.status, 'operational');
           assert.equal(transport.sessionId, undefined);
           evidence.push({ label: `sdk-${mode}-client`, era: client.getProtocolEra(), tools, result, sessionId: transport.sessionId ?? null });
@@ -118,7 +119,7 @@ test('TypeScript twin: cold HTTP, errors and both protocol eras', async (t) => {
         const tools = await client.listTools();
         const result = await client.callTool({ name: 'lookup_service', arguments: { service: 'payments' } });
         assert.equal(client.getProtocolEra(), 'modern');
-        assert.equal(tools.tools.length, 1);
+        assert.equal(tools.tools.length, 4);
         assert.equal((result.structuredContent as Record<string, unknown>)?.environment, 'production');
         evidence.push({ label: 'sdk-modern-stdio-client', era: client.getProtocolEra(), tools, result });
       } finally { await client.close(); }

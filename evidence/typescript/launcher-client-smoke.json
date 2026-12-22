@@ -1,0 +1,9 @@
+{
+  "runtime": "v26.7.0",
+  "launcher_starts": true,
+  "second_shell_environment_loaded": true,
+  "lookup": true,
+  "saved_handle_read": true,
+  "input_retry_staging": true,
+  "private_environment_removed_on_shutdown": true
+}

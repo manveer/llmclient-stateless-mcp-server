@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
     "client": "node dist/client.js",
-    "test": "npm run build && node --test dist/test.js"
+    "test": "npm run build && node --test dist/test.js dist/parity.test.js",
+    "start:local": "node dist/start-local.js"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",

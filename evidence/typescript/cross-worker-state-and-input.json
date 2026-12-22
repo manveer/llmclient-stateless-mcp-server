@@ -1,0 +1,686 @@
+{
+  "runtime": "v26.7.0",
+  "independent_worker_processes": true,
+  "checks": {
+    "shared_handle": {
+      "saved_by": "typescript-a",
+      "loaded_by": "typescript-b"
+    },
+    "owner_enforced": true,
+    "input_retry": {
+      "asked_by": "typescript-a",
+      "answered_by": "typescript-b",
+      "environment": "staging",
+      "first_id": 4,
+      "retry_id": 5
+    },
+    "retry_principal_enforced": true,
+    "retry_arguments_enforced": true,
+    "input_schema_enforced": true,
+    "modern_sdk_client": {
+      "era": "modern",
+      "ordinary": {
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "service-catalogue",
+            "version": "1.0.0"
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"service\":\"search\",\"environment\":\"production\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/search\"}"
+          }
+        ],
+        "structuredContent": {
+          "service": "search",
+          "environment": "production",
+          "status": "operational",
+          "runbook_url": "https://example.com/runbooks/search"
+        }
+      },
+      "interactive": {
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "service-catalogue",
+            "version": "1.0.0"
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"service\":\"payments\",\"environment\":\"staging\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/payments\"}"
+          }
+        ],
+        "structuredContent": {
+          "service": "payments",
+          "environment": "staging",
+          "status": "operational",
+          "runbook_url": "https://example.com/runbooks/payments"
+        }
+      }
+    },
+    "legacy_sdk_client": {
+      "era": "legacy",
+      "ordinary": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"service\":\"search\",\"environment\":\"production\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/search\"}"
+          }
+        ],
+        "structuredContent": {
+          "service": "search",
+          "environment": "production",
+          "status": "operational",
+          "runbook_url": "https://example.com/runbooks/search"
+        }
+      },
+      "interactive": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Cannot request input 'environment' (elicitation/create): the client on this 2025-era connection did not declare the required capability (no client capabilities are available on this connection — per-request legacy serving cannot receive server-to-client requests)"
+          }
+        ],
+        "isError": true
+      }
+    }
+  },
+  "exchanges": [
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/call",
+          "params": {
+            "name": "save_check",
+            "arguments": {
+              "service": "payments"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "save_check"
+        },
+        "identity": "demo-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"check_id\":\"84675145-e858-4c48-bfef-1bc182ca3d40\"}"
+              }
+            ],
+            "structuredContent": {
+              "check_id": "84675145-e858-4c48-bfef-1bc182ca3d40"
+            },
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "method": "tools/call",
+          "params": {
+            "name": "get_check",
+            "arguments": {
+              "check_id": "84675145-e858-4c48-bfef-1bc182ca3d40"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "get_check"
+        },
+        "identity": "demo-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-b"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"service\":\"payments\",\"environment\":\"production\",\"status\":\"degraded\",\"runbook_url\":\"https://example.com/runbooks/payments\"}"
+              }
+            ],
+            "structuredContent": {
+              "service": "payments",
+              "environment": "production",
+              "status": "degraded",
+              "runbook_url": "https://example.com/runbooks/payments"
+            },
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "method": "tools/call",
+          "params": {
+            "name": "get_check",
+            "arguments": {
+              "check_id": "84675145-e858-4c48-bfef-1bc182ca3d40"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "get_check"
+        },
+        "identity": "other-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-b"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Check not found for this user."
+              }
+            ],
+            "isError": true,
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 3
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_with_input",
+            "arguments": {
+              "service": "payments"
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_with_input"
+        },
+        "identity": "demo-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-a"
+        },
+        "body": {
+          "result": {
+            "resultType": "input_required",
+            "inputRequests": {
+              "environment": {
+                "method": "elicitation/create",
+                "params": {
+                  "message": "Which environment should be checked?",
+                  "requestedSchema": {
+                    "type": "object",
+                    "properties": {
+                      "environment": {
+                        "type": "string",
+                        "enum": [
+                          "staging",
+                          "production"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "environment"
+                    ],
+                    "$schema": "https://json-schema.org/draft/2020-12/schema"
+                  },
+                  "mode": "form"
+                }
+              }
+            },
+            "requestState": "v1.eyJwIjp7InBoYXNlIjoiZW52aXJvbm1lbnQiLCJzZXJ2aWNlIjoicGF5bWVudHMifSwiZXhwIjoxNzk3OTI3NDIyLCJiIjoiNDFqQ0UzTEhDOUh3dW5xODg0YVc1QSJ9.0nsdXlxgZZFa2Yw47bsTts5IaNn9PgXUdE-M90memxM",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 4
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 5,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_with_input",
+            "arguments": {
+              "service": "payments"
+            },
+            "requestState": "v1.eyJwIjp7InBoYXNlIjoiZW52aXJvbm1lbnQiLCJzZXJ2aWNlIjoicGF5bWVudHMifSwiZXhwIjoxNzk3OTI3NDIyLCJiIjoiNDFqQ0UzTEhDOUh3dW5xODg0YVc1QSJ9.0nsdXlxgZZFa2Yw47bsTts5IaNn9PgXUdE-M90memxM",
+            "inputResponses": {
+              "environment": {
+                "action": "accept",
+                "content": {
+                  "environment": "staging"
+                }
+              }
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_with_input"
+        },
+        "identity": "demo-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-b"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"service\":\"payments\",\"environment\":\"staging\",\"status\":\"operational\",\"runbook_url\":\"https://example.com/runbooks/payments\"}"
+              }
+            ],
+            "structuredContent": {
+              "service": "payments",
+              "environment": "staging",
+              "status": "operational",
+              "runbook_url": "https://example.com/runbooks/payments"
+            },
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 5
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 6,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_with_input",
+            "arguments": {
+              "service": "payments"
+            },
+            "requestState": "v1.eyJwIjp7InBoYXNlIjoiZW52aXJvbm1lbnQiLCJzZXJ2aWNlIjoicGF5bWVudHMifSwiZXhwIjoxNzk3OTI3NDIyLCJiIjoiNDFqQ0UzTEhDOUh3dW5xODg0YVc1QSJ9.0nsdXlxgZZFa2Yw47bsTts5IaNn9PgXUdE-M90memxM",
+            "inputResponses": {
+              "environment": {
+                "action": "accept",
+                "content": {
+                  "environment": "staging"
+                }
+              }
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_with_input"
+        },
+        "identity": "other-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-b"
+        },
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 6,
+          "error": {
+            "code": -32602,
+            "message": "Invalid or expired requestState",
+            "data": {
+              "reason": "invalid_request_state"
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 7,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_with_input",
+            "arguments": {
+              "service": "search"
+            },
+            "requestState": "v1.eyJwIjp7InBoYXNlIjoiZW52aXJvbm1lbnQiLCJzZXJ2aWNlIjoicGF5bWVudHMifSwiZXhwIjoxNzk3OTI3NDIyLCJiIjoiNDFqQ0UzTEhDOUh3dW5xODg0YVc1QSJ9.0nsdXlxgZZFa2Yw47bsTts5IaNn9PgXUdE-M90memxM",
+            "inputResponses": {
+              "environment": {
+                "action": "accept",
+                "content": {
+                  "environment": "staging"
+                }
+              }
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_with_input"
+        },
+        "identity": "demo-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-b"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "Retry arguments do not match the requested check."
+              }
+            ],
+            "isError": true,
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 7
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "jsonrpc": "2.0",
+          "id": 8,
+          "method": "tools/call",
+          "params": {
+            "name": "lookup_with_input",
+            "arguments": {
+              "service": "payments"
+            },
+            "requestState": "v1.eyJwIjp7InBoYXNlIjoiZW52aXJvbm1lbnQiLCJzZXJ2aWNlIjoicGF5bWVudHMifSwiZXhwIjoxNzk3OTI3NDIyLCJiIjoiNDFqQ0UzTEhDOUh3dW5xODg0YVc1QSJ9.0nsdXlxgZZFa2Yw47bsTts5IaNn9PgXUdE-M90memxM",
+            "inputResponses": {
+              "environment": {
+                "action": "accept",
+                "content": {
+                  "environment": "development"
+                }
+              }
+            },
+            "_meta": {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientInfo": {
+                "name": "parity-check",
+                "version": "1.0.0"
+              },
+              "io.modelcontextprotocol/clientCapabilities": {
+                "elicitation": {
+                  "form": {}
+                }
+              }
+            }
+          }
+        },
+        "headers": {
+          "Authorization": "Bearer <redacted>",
+          "Content-Type": "application/json",
+          "Accept": "application/json, text/event-stream",
+          "Mcp-Protocol-Version": "2026-07-28",
+          "Mcp-Method": "tools/call",
+          "Mcp-Name": "lookup_with_input"
+        },
+        "identity": "demo-user"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "keep-alive",
+          "content-type": "application/json",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
+          "keep-alive": "timeout=5",
+          "transfer-encoding": "chunked",
+          "x-instance-id": "typescript-b"
+        },
+        "body": {
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "No environment selected; no check was performed."
+              }
+            ],
+            "isError": true,
+            "resultType": "complete",
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "service-catalogue",
+                "version": "1.0.0"
+              }
+            }
+          },
+          "jsonrpc": "2.0",
+          "id": 8
+        }
+      }
+    }
+  ]
+}

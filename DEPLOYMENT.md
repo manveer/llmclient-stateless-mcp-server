@@ -39,7 +39,7 @@ As checked on December 21, 2026, Free has no base compute charge and shares 750 
 
 ## Verification scope
 
-Local container results are recorded under `evidence/container/`. They establish that this container starts, uses the declared runtime/dependencies, answers health checks, and serves an authenticated cold July request locally. They do not establish that a Render service has been created or deployed. Record a separate remote result before calling the Render deployment tested.
+Local container results are recorded under `evidence/container/`. They establish that this container starts, uses the declared runtime/dependencies, answers health checks, and serves an authenticated cold July request locally.
 
 ## Primary references
 

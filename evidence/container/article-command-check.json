@@ -1,0 +1,6 @@
+{
+  "local_container_only": true,
+  "article_detached_run_and_readiness_command": "passed",
+  "article_cold_request": "passed",
+  "mcp_session_header": false
+}

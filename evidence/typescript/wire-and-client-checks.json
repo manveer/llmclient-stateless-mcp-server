@@ -37,7 +37,7 @@
         "headers": {
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
           "keep-alive": "timeout=5",
           "transfer-encoding": "chunked",
           "x-instance-id": "typescript-a"
@@ -100,7 +100,7 @@
         "headers": {
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
           "keep-alive": "timeout=5",
           "transfer-encoding": "chunked",
           "x-instance-id": "typescript-a"
@@ -126,6 +126,163 @@
                         "staging",
                         "production"
                       ]
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ]
+                },
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "openWorldHint": false
+                },
+                "outputSchema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "type": "string",
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "degraded",
+                        "operational"
+                      ]
+                    },
+                    "runbook_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "service",
+                    "environment",
+                    "status",
+                    "runbook_url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "save_check",
+                "description": "Save a service-status snapshot and return its explicit handle.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "service": {
+                      "type": "string",
+                      "description": "Service name: payments or search."
+                    },
+                    "environment": {
+                      "default": "production",
+                      "type": "string",
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ]
+                },
+                "annotations": {
+                  "readOnlyHint": false,
+                  "destructiveHint": false,
+                  "openWorldHint": false
+                },
+                "outputSchema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "check_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "required": [
+                    "check_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_check",
+                "description": "Read a saved snapshot owned by the authenticated user.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "check_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "required": [
+                    "check_id"
+                  ]
+                },
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "openWorldHint": false
+                },
+                "outputSchema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "type": "string",
+                      "enum": [
+                        "staging",
+                        "production"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "degraded",
+                        "operational"
+                      ]
+                    },
+                    "runbook_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "service",
+                    "environment",
+                    "status",
+                    "runbook_url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "lookup_with_input",
+                "description": "Read service status after the user chooses staging or production.",
+                "inputSchema": {
+                  "type": "object",
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "properties": {
+                    "service": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -225,7 +382,7 @@
         "headers": {
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
           "keep-alive": "timeout=5",
           "transfer-encoding": "chunked",
           "x-instance-id": "typescript-a"
@@ -288,7 +445,7 @@
         "headers": {
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
           "keep-alive": "timeout=5",
           "transfer-encoding": "chunked",
           "x-instance-id": "typescript-a"
@@ -346,7 +503,7 @@
         "headers": {
           "connection": "keep-alive",
           "content-type": "application/json",
-          "date": "Tue, 22 Dec 2026 07:07:57 GMT",
+          "date": "Tue, 22 Dec 2026 08:07:02 GMT",
           "keep-alive": "timeout=5",
           "transfer-encoding": "chunked",
           "x-instance-id": "typescript-a"
@@ -421,6 +578,163 @@
                     "staging",
                     "production"
                   ]
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "save_check",
+            "description": "Save a service-status snapshot and return its explicit handle.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "description": "Service name: payments or search."
+                },
+                "environment": {
+                  "default": "production",
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "required": [
+                "check_id"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": false,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "get_check",
+            "description": "Read a saved snapshot owned by the authenticated user.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "required": [
+                "check_id"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "lookup_with_input",
+            "description": "Read service status after the user chooses staging or production.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
                 }
               },
               "required": [
@@ -559,6 +873,163 @@
               "destructiveHint": false,
               "openWorldHint": false
             }
+          },
+          {
+            "name": "save_check",
+            "description": "Save a service-status snapshot and return its explicit handle.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "description": "Service name: payments or search."
+                },
+                "environment": {
+                  "default": "production",
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                }
+              },
+              "required": [
+                "service"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "required": [
+                "check_id"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": false,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "get_check",
+            "description": "Read a saved snapshot owned by the authenticated user.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "required": [
+                "check_id"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "lookup_with_input",
+            "description": "Read service status after the user chooses staging or production.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "service"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema"
+            },
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
           }
         ]
       },
@@ -609,6 +1080,163 @@
                     "staging",
                     "production"
                   ]
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "save_check",
+            "description": "Save a service-status snapshot and return its explicit handle.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string",
+                  "description": "Service name: payments or search."
+                },
+                "environment": {
+                  "default": "production",
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                }
+              },
+              "required": [
+                "service"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "required": [
+                "check_id"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": false,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "get_check",
+            "description": "Read a saved snapshot owned by the authenticated user.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                }
+              },
+              "required": [
+                "check_id"
+              ]
+            },
+            "outputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "string",
+                  "enum": [
+                    "staging",
+                    "production"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "degraded",
+                    "operational"
+                  ]
+                },
+                "runbook_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "service",
+                "environment",
+                "status",
+                "runbook_url"
+              ],
+              "additionalProperties": false
+            },
+            "annotations": {
+              "readOnlyHint": true,
+              "destructiveHint": false,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "lookup_with_input",
+            "description": "Read service status after the user chooses staging or production.",
+            "inputSchema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "service": {
+                  "type": "string"
                 }
               },
               "required": [

@@ -1,19 +1,22 @@
-import { createServer } from 'node:http';
+import { createServer, type IncomingMessage } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { createMcpHandler } from '@modelcontextprotocol/server';
+import { createMcpHandler, type AuthInfo } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { hostHeaderValidation, originValidation, toNodeHandler } from '@modelcontextprotocol/node';
-import { buildServer } from './tools.js';
+import { buildServer, settingsFromEnvironment } from './tools.js';
 
 export function startHttp() {
   const token = process.env.MCP_DEMO_TOKEN;
   if (!token) throw new Error('Set MCP_DEMO_TOKEN before starting HTTP mode.');
+  if (!process.env.MCP_STATE_KEY) throw new Error('Set the same MCP_STATE_KEY on every HTTP worker.');
+  const settings = settingsFromEnvironment();
+  const otherToken = process.env.MCP_DEMO_OTHER_TOKEN;
   const instanceId = process.env.INSTANCE_ID ?? 'local';
   const allowed = (process.env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1,[::1]').split(',');
   const validHost = hostHeaderValidation(allowed);
   const validOrigin = originValidation(allowed);
   // This entry opts into 2026-07-28. Fresh server instances also serve old clients.
-  const handler = createMcpHandler(buildServer, { legacy: 'stateless' });
+  const handler = createMcpHandler(() => buildServer(settings), { legacy: 'stateless' });
   const mcp = toNodeHandler(handler);
   const http = createServer(async (request, response) => {
     response.setHeader('X-Instance-Id', instanceId);
@@ -29,11 +32,19 @@ export function startHttp() {
       return;
     }
     // Development credential only. Replace with audience/scope validation for public deployments.
-    if (request.headers.authorization !== `Bearer ${token}`) {
+    const bearer = request.headers.authorization;
+    const subject = bearer === `Bearer ${token}` ? 'demo-user' : otherToken && bearer === `Bearer ${otherToken}` ? 'other-user' : undefined;
+    if (!subject) {
       response.writeHead(401, { 'WWW-Authenticate': 'Bearer', 'Content-Type': 'application/json' });
       response.end(JSON.stringify({ error: 'Unauthorized' }));
       return;
     }
+    (request as IncomingMessage & { auth: AuthInfo }).auth = {
+      token: subject === 'demo-user' ? token : otherToken!,
+      clientId: 'demo-client',
+      scopes: ['service:read'],
+      extra: { subject },
+    };
     try {
       await mcp(request, response);
     } catch (error) {
@@ -52,5 +63,5 @@ export function startHttp() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes('--http')) startHttp();
-  else serveStdio(buildServer, { onerror: (error) => console.error(error) });
+  else serveStdio(() => buildServer(), { onerror: (error) => console.error(error) });
 }
