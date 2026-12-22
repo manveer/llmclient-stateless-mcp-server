@@ -11,7 +11,7 @@
     },
     "body": {
       "jsonrpc": "2.0",
-      "id": 1,
+      "id": 12,
       "method": "tools/call",
       "params": {
         "name": "lookup_service",
@@ -33,14 +33,14 @@
     "status": 400,
     "headers": {
       "server": "BaseHTTP/0.6 Python/3.11.3, uvicorn",
-      "date": "Tue, 22 Dec 2026 07:03:02 GMT, Tue, 22 Dec 2026 07:03:01 GMT",
+      "date": "Tue, 22 Dec 2026 07:12:25 GMT, Tue, 22 Dec 2026 07:12:24 GMT",
       "content-type": "application/json",
       "x-instance-id": "b",
-      "content-length": "119"
+      "content-length": "120"
     },
     "body": {
       "jsonrpc": "2.0",
-      "id": 1,
+      "id": 12,
       "error": {
         "code": -32020,
         "message": "mcp-method header does not match the request body's method"

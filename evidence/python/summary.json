@@ -34,7 +34,7 @@
       "status": 400,
       "body": {
         "jsonrpc": "2.0",
-        "id": 1,
+        "id": 12,
         "error": {
           "code": -32020,
           "message": "mcp-method header does not match the request body's method"
@@ -45,7 +45,7 @@
       "status": 200,
       "body": {
         "jsonrpc": "2.0",
-        "id": 1,
+        "id": 13,
         "result": {
           "content": [
             {
@@ -68,7 +68,7 @@
       "status": 200,
       "body": {
         "jsonrpc": "2.0",
-        "id": 1,
+        "id": 14,
         "result": {
           "content": [
             {

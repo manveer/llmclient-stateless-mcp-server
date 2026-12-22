@@ -2,6 +2,7 @@
 
 import asyncio
 import importlib.metadata
+import itertools
 import json
 import os
 from pathlib import Path
@@ -29,6 +30,7 @@ ENV = os.environ | {
     "CHECK_DB": str(EVIDENCE / "checks.sqlite3"),
 }
 PROCESSES = []
+REQUEST_IDS = itertools.count(1)
 CAPABILITIES = {"elicitation": {"form": {}}}
 META = {
     "io.modelcontextprotocol/protocolVersion": "2026-07-28",
@@ -56,7 +58,7 @@ def wait_ready(port):
 
 def post(method="tools/call", params=None, url="http://127.0.0.1:18000/mcp", headers=None, token=TOKEN):
     params = {"name": "lookup_service", "arguments": {"service": "payments"}} if params is None else params
-    payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": {**params, "_meta": META}}
+    payload = {"jsonrpc": "2.0", "id": next(REQUEST_IDS), "method": method, "params": {**params, "_meta": META}}
     request_headers = {
         "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
         "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": method,
@@ -176,6 +178,9 @@ try:
         results["checks"][name] = {"status": response.status_code, "body": response.json()}
     asyncio.run(sdk_checks())
     (EVIDENCE / "summary.json").write_text(json.dumps(results, indent=2) + "\n")
+    for path in EVIDENCE.glob("*.json"):
+        captured = path.read_text()
+        assert all(secret not in captured for secret in (TOKEN, OTHER_TOKEN, ENV["MCP_STATE_KEY"])), path.name
     print(json.dumps(results, indent=2))
 finally:
     for process, log in reversed(PROCESSES):
