@@ -39,7 +39,7 @@
     "status": 200,
     "headers": {
       "server": "BaseHTTP/0.6 Python/3.14.7, uvicorn",
-      "date": "Tue, 29 Dec 2026 15:37:59 GMT, Tue, 29 Dec 2026 15:37:58 GMT",
+      "date": "Tue, 29 Dec 2026 16:12:53 GMT, Tue, 29 Dec 2026 16:12:53 GMT",
       "content-type": "application/json",
       "x-instance-id": "B",
       "content-length": "1230"
@@ -82,7 +82,7 @@
             }
           }
         },
-        "requestState": "eyJhcmdzIjoiMmU5MWE4ZDcwOWRlZjQxZGYwNDQxY2ZiNzUwNDM4M2Q5NmMzNjE4MWUzNmNiNGU2NTU2MzFkYTUxOWQ4MjFlMCIsImV4cCI6MTc5ODU1ODc5OSwiZmxvdyI6IlRiTFZzRW91QkNlNUp1dElwdmhsaE51ViIsImlhdCI6MTc5ODU1ODY3OSwibWF0Y2hlcyI6W3siaWQiOiJhdGxhcy1hcGkiLCJuYW1lIjoiQXRsYXMgQVBJIiwidmVyc2lvbiI6MX0seyJpZCI6ImF0bGFzLW1vYmlsZSIsIm5hbWUiOiJBdGxhcyBtb2JpbGUiLCJ2ZXJzaW9uIjoxfSx7ImlkIjoiYXRsYXMtd2ViIiwibmFtZSI6IkF0bGFzIHdlYiIsInZlcnNpb24iOjF9XSwibWV0aG9kIjoidG9vbHMvY2FsbCIsIm5vbmNlIjoiQWFTbXloelkwYVR5ZW5RVEZyVTkyYTNZIiwic3RhZ2UiOiJjaG9vc2VfcHJvamVjdCIsInN1YmplY3QiOiJhbGljZSIsInRvb2wiOiJhcmNoaXZlX3Byb2plY3QiLCJ2IjoxfQ.Ndp6UgSyRNfJmqvL5tL2YniTqdo5D9E1s9L-al84MsU",
+        "requestState": "eyJhcmdzIjoiMmU5MWE4ZDcwOWRlZjQxZGYwNDQxY2ZiNzUwNDM4M2Q5NmMzNjE4MWUzNmNiNGU2NTU2MzFkYTUxOWQ4MjFlMCIsImV4cCI6MTc5ODU2MDg5MywiZmxvdyI6InVPdEFiOEFhdW5ETkh0TURFY3Foa3Q4dyIsImlhdCI6MTc5ODU2MDc3MywibWF0Y2hlcyI6W3siaWQiOiJhdGxhcy1hcGkiLCJuYW1lIjoiQXRsYXMgQVBJIiwidmVyc2lvbiI6MX0seyJpZCI6ImF0bGFzLW1vYmlsZSIsIm5hbWUiOiJBdGxhcyBtb2JpbGUiLCJ2ZXJzaW9uIjoxfSx7ImlkIjoiYXRsYXMtd2ViIiwibmFtZSI6IkF0bGFzIHdlYiIsInZlcnNpb24iOjF9XSwibWV0aG9kIjoidG9vbHMvY2FsbCIsIm5vbmNlIjoiem1HYkZPT19odS1HZUxaOWk5ek1PSXBJIiwic3RhZ2UiOiJjaG9vc2VfcHJvamVjdCIsInN1YmplY3QiOiJhbGljZSIsInRvb2wiOiJhcmNoaXZlX3Byb2plY3QiLCJ2IjoxfQ.ODGx4qq3my15X6wCi1qOt-mIehRAnMti8TtF1lOCD7w",
         "resultType": "input_required",
         "_meta": {
           "io.modelcontextprotocol/serverInfo": {

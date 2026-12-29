@@ -12,7 +12,7 @@
     },
     "body": {
       "jsonrpc": "2.0",
-      "id": 55,
+      "id": 58,
       "method": "tools/call",
       "params": {
         "name": "archive_project",
@@ -34,14 +34,14 @@
     "status": 200,
     "headers": {
       "server": "BaseHTTP/0.6 Python/3.14.7, uvicorn",
-      "date": "Tue, 29 Dec 2026 15:38:01 GMT, Tue, 29 Dec 2026 15:38:00 GMT",
+      "date": "Tue, 29 Dec 2026 16:12:56 GMT, Tue, 29 Dec 2026 16:12:55 GMT",
       "content-type": "application/json",
-      "x-instance-id": "B",
+      "x-instance-id": "A",
       "content-length": "724"
     },
     "body": {
       "jsonrpc": "2.0",
-      "id": 55,
+      "id": 58,
       "result": {
         "content": [
           {

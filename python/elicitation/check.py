@@ -193,6 +193,14 @@ with tempfile.TemporaryDirectory(prefix="llmclient-elicitation-") as directory:
             denied, _ = confirm(b)
             expect(f"changed_{changed}_rechecked", denied.get("isError") is True and count(dbpath) == 0)
         reset(dbpath)
+        _, confirmation = selected()
+        with sqlite3.connect(dbpath) as db:
+            db.execute("UPDATE projects SET name='Renamed project' WHERE id='atlas-api'")
+        renamed, _ = confirm(confirmation)
+        expect("changed_name_rechecked", renamed.get("isError") is True and count(dbpath) == 0)
+        with sqlite3.connect(dbpath) as db:
+            db.execute("UPDATE projects SET name='Atlas API' WHERE id='atlas-api'")
+        reset(dbpath)
         for label, caps in [("none", {}), ("url_only", {"elicitation": {"url": {}}})]:
             body, _ = call(caps=caps, capture="06-no-form-fallback" if label == "none" else None)
             expect(label + "_form_not_requested", body.get("isError") is True and "project_id" in str(body) and "confirm" in str(body))

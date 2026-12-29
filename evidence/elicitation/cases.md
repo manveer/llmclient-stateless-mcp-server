@@ -31,6 +31,7 @@ Loopback fixture, two workers, shared SQLite, synthetic projects and accounts; n
 | changed_version_rechecked | PASS |
 | changed_permission_rechecked | PASS |
 | changed_archived_rechecked | PASS |
+| changed_name_rechecked | PASS |
 | none_form_not_requested | PASS |
 | url_only_form_not_requested | PASS |
 | empty_elicitation_means_form | PASS |

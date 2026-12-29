@@ -265,7 +265,7 @@ def archive(principal: str, args: dict, params, can_form: bool):
         if payload["exp"] <= int(time.time()):
             return fail(ERROR)
         row = project(db, payload["project_id"], principal)
-        if row is None or row["archived"] or row["version"] != payload["version"]:
+        if row is None or row["archived"] or row["version"] != payload["version"] or row["name"] != payload["project_name"]:
             return fail("Project changed or authorization changed; request a fresh preview.")
         db.execute("UPDATE projects SET archived=1,version=version+1 WHERE id=? AND version=?", (row["id"], row["version"]))
         db.execute("INSERT INTO archive_events VALUES (?,?)", (row["id"], payload["flow"]))
