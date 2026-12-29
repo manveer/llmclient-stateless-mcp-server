@@ -279,7 +279,7 @@ def connect(principal: str, args: dict, params, can_url: bool):
     if args:
         return fail("connect_account accepts no arguments.")
     if not can_url:
-        return fail("This client did not declare URL elicitation. Open the account settings in a trusted browser and connect the account there; no connection created.")
+        return fail("This client did not declare URL elicitation. Use a URL-capable client; no connection created.")
     if params.request_state:
         payload = decode(params.request_state, principal, "tools/call", "connect_account", args)
         if payload["stage"] != "connect_account":

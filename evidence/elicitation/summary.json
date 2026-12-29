@@ -1,5 +1,5 @@
 {
-  "captured_at_utc": "2026-12-29T15:21:15Z",
+  "captured_at_utc": "2026-12-29T15:38:01Z",
   "python": "3.14.7",
   "mcp": "2.4.0",
   "protocol": "2026-07-28",
@@ -227,7 +227,7 @@
   "url_fixture_boundary": "Separate HTTP Basic credentials authenticate application browser and local provider identities. Provider code, redirect URI, PKCE challenge, state and expiry are verified locally in one SQLite transaction; no actual external HTTPS token exchange or production OAuth implementation.",
   "approval_boundary": "Client accept and explicit confirm are reported intent, not proof a human reviewed a trusted UI. HMAC authenticates continuation state only. At-most-once fixture write covers this shared SQLite database, not arbitrary external API side effects.",
   "source_sha256": {
-    "python/elicitation/server.py": "a160935d7c759027dfe0037f0ee8d1c1c59d0f886b3d14654a8f2cf3825a96f6",
+    "python/elicitation/server.py": "8574d9851d841fb0339f399f9673be2fcbe49c8957edf8c46b786d04a9fcfcc9",
     "python/elicitation/proxy.py": "935efe2b193b01e30458371f7e9284d4326078562c69a9dcdf8d72ae421ce487",
     "python/elicitation/check.py": "fd03d3ce3daa58bf30983ff5ac736d2f6baf02b1c8b66899af6fcbd2f8322d82"
   }

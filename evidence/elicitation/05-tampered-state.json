@@ -32,7 +32,7 @@
             "version": "1.0.0"
           }
         },
-        "requestState": "eyJhcmdzIjoiMmU5MWE4ZDcwOWRlZjQxZGYwNDQxY2ZiNzUwNDM4M2Q5NmMzNjE4MWUzNmNiNGU2NTU2MzFkYTUxOWQ4MjFlMCIsImV4cCI6MTc5ODU1Nzc5MywiZmxvdyI6IlQ2bDg2OUw3Y3FxbWU0Szl6bGlJd1hCUiIsImlhdCI6MTc5ODU1NzY3MywibWF0Y2hlcyI6W3siaWQiOiJhdGxhcy1hcGkiLCJuYW1lIjoiQXRsYXMgQVBJIiwidmVyc2lvbiI6MX0seyJpZCI6ImF0bGFzLW1vYmlsZSIsIm5hbWUiOiJBdGxhcyBtb2JpbGUiLCJ2ZXJzaW9uIjoxfSx7ImlkIjoiYXRsYXMtd2ViIiwibmFtZSI6IkF0bGFzIHdlYiIsInZlcnNpb24iOjF9XSwibWV0aG9kIjoidG9vbHMvY2FsbCIsIm5vbmNlIjoiSklJdlZTMUhma0dXMTk5akpmM3NCZHkzIiwic3RhZ2UiOiJjaG9vc2VfcHJvamVjdCIsInN1YmplY3QiOiJhbGljZSIsInRvb2wiOiJhcmNoaXZlX3Byb2plY3QiLCJ2IjoxfQ.nSVoUDlk5zu1lMzw_M59t6PIIkyaINQAhlwfnJ-obT4x",
+        "requestState": "eyJhcmdzIjoiMmU5MWE4ZDcwOWRlZjQxZGYwNDQxY2ZiNzUwNDM4M2Q5NmMzNjE4MWUzNmNiNGU2NTU2MzFkYTUxOWQ4MjFlMCIsImV4cCI6MTc5ODU1ODc5OSwiZmxvdyI6IkxpUENiZS1jSWozZ2ZlaGtHU3lFZjI5ciIsImlhdCI6MTc5ODU1ODY3OSwibWF0Y2hlcyI6W3siaWQiOiJhdGxhcy1hcGkiLCJuYW1lIjoiQXRsYXMgQVBJIiwidmVyc2lvbiI6MX0seyJpZCI6ImF0bGFzLW1vYmlsZSIsIm5hbWUiOiJBdGxhcyBtb2JpbGUiLCJ2ZXJzaW9uIjoxfSx7ImlkIjoiYXRsYXMtd2ViIiwibmFtZSI6IkF0bGFzIHdlYiIsInZlcnNpb24iOjF9XSwibWV0aG9kIjoidG9vbHMvY2FsbCIsIm5vbmNlIjoiZnlyNFUwREJhdVNRUDNVSldxTGlrV1FoIiwic3RhZ2UiOiJjaG9vc2VfcHJvamVjdCIsInN1YmplY3QiOiJhbGljZSIsInRvb2wiOiJhcmNoaXZlX3Byb2plY3QiLCJ2IjoxfQ.ZD0iMDnx44TKpQfhW4dKWvDEfHrQIG4vwe2JAG8yRFsx",
         "inputResponses": {
           "choose_project": {
             "action": "accept",
@@ -48,7 +48,7 @@
     "status": 200,
     "headers": {
       "server": "BaseHTTP/0.6 Python/3.14.7, uvicorn",
-      "date": "Tue, 29 Dec 2026 15:21:13 GMT, Tue, 29 Dec 2026 15:21:12 GMT",
+      "date": "Tue, 29 Dec 2026 15:37:59 GMT, Tue, 29 Dec 2026 15:37:59 GMT",
       "content-type": "application/json",
       "x-instance-id": "A",
       "content-length": "414"
