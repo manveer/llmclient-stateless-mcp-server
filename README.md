@@ -14,6 +14,7 @@ cd llmclient-stateless-mcp-server/python
 ```
 
 - [Python setup, local tool, HTTP, client and two-worker checks](python/README.md)
+- [Elicitation: selection, confirmation, URL mode and protected retries](python/elicitation/README.md)
 - [TypeScript setup and HTTP/client checks](typescript/README.md)
 - [Container and Render deployment configuration](DEPLOYMENT.md)
 

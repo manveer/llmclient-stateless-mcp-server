@@ -1,0 +1,234 @@
+{
+  "captured_at_utc": "2026-12-29T15:21:15Z",
+  "python": "3.14.7",
+  "mcp": "2.4.0",
+  "protocol": "2026-07-28",
+  "passed": 54,
+  "failed": 0,
+  "checks": {
+    "accept_archives_once": {
+      "passed": true,
+      "detail": ""
+    },
+    "cross_worker_no_handshake": {
+      "passed": true,
+      "detail": "Three independent POSTs; no initialize or session header; workers alternate"
+    },
+    "no_session_header": {
+      "passed": true,
+      "detail": ""
+    },
+    "duplicate_confirmation_once": {
+      "passed": true,
+      "detail": ""
+    },
+    "concurrent_confirmation_once": {
+      "passed": true,
+      "detail": ""
+    },
+    "decline_selection_closes_late_accept": {
+      "passed": true,
+      "detail": ""
+    },
+    "decline_confirmation_closes_late_accept": {
+      "passed": true,
+      "detail": ""
+    },
+    "cancel_selection_closes_late_accept": {
+      "passed": true,
+      "detail": ""
+    },
+    "cancel_confirmation_closes_late_accept": {
+      "passed": true,
+      "detail": ""
+    },
+    "selection_replay_same_confirmation": {
+      "passed": true,
+      "detail": ""
+    },
+    "silence_does_not_archive": {
+      "passed": true,
+      "detail": ""
+    },
+    "missing_answer_reasks": {
+      "passed": true,
+      "detail": ""
+    },
+    "missing_field_reasks": {
+      "passed": true,
+      "detail": ""
+    },
+    "invalid_choice_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "tampered_state_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "malformed_state_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "other_user_state_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "changed_arguments_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "changed_tool_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "wrong_result_type_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "expired_state_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "missing_confirmation_field_reasks": {
+      "passed": true,
+      "detail": ""
+    },
+    "nonboolean_confirmation_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "false_confirmation_closes_flow": {
+      "passed": true,
+      "detail": ""
+    },
+    "changed_version_rechecked": {
+      "passed": true,
+      "detail": ""
+    },
+    "changed_permission_rechecked": {
+      "passed": true,
+      "detail": ""
+    },
+    "changed_archived_rechecked": {
+      "passed": true,
+      "detail": ""
+    },
+    "none_form_not_requested": {
+      "passed": true,
+      "detail": ""
+    },
+    "url_only_form_not_requested": {
+      "passed": true,
+      "detail": ""
+    },
+    "empty_elicitation_means_form": {
+      "passed": true,
+      "detail": ""
+    },
+    "form_only_client_gets_form": {
+      "passed": true,
+      "detail": ""
+    },
+    "capabilities_rechecked_each_retry": {
+      "passed": true,
+      "detail": ""
+    },
+    "none_url_not_requested": {
+      "passed": true,
+      "detail": ""
+    },
+    "form_url_not_requested": {
+      "passed": true,
+      "detail": ""
+    },
+    "empty_url_not_requested": {
+      "passed": true,
+      "detail": ""
+    },
+    "explicit_fallback_still_previews": {
+      "passed": true,
+      "detail": ""
+    },
+    "explicit_fallback_retry_archives": {
+      "passed": true,
+      "detail": ""
+    },
+    "url_accept_not_completion": {
+      "passed": true,
+      "detail": ""
+    },
+    "url_contains_no_identity": {
+      "passed": true,
+      "detail": ""
+    },
+    "browser_independent_auth_required": {
+      "passed": true,
+      "detail": ""
+    },
+    "wrong_browser_identity_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "provider_login_required": {
+      "passed": true,
+      "detail": ""
+    },
+    "callback_wrong_browser_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "forged_provider_code_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "same_user_callback_completes": {
+      "passed": true,
+      "detail": ""
+    },
+    "callback_replay_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "url_server_verifies_completion": {
+      "passed": true,
+      "detail": ""
+    },
+    "late_url_decline_reports_existing_connection": {
+      "passed": true,
+      "detail": ""
+    },
+    "cancelled_url_callback_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "cancelled_url_retry_stays_closed": {
+      "passed": true,
+      "detail": ""
+    },
+    "cancelled_url_start_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "wrong_provider_identity_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "pkce_mismatch_rejected": {
+      "passed": true,
+      "detail": ""
+    },
+    "credentials_and_key_absent_from_captures": {
+      "passed": true,
+      "detail": ""
+    }
+  },
+  "scope": "Loopback fixture, two workers, shared SQLite, synthetic projects and accounts; no LLM, third-party SaaS, product client UI, browser UI automation, remote deployment or performance benchmark.",
+  "url_fixture_boundary": "Separate HTTP Basic credentials authenticate application browser and local provider identities. Provider code, redirect URI, PKCE challenge, state and expiry are verified locally in one SQLite transaction; no actual external HTTPS token exchange or production OAuth implementation.",
+  "approval_boundary": "Client accept and explicit confirm are reported intent, not proof a human reviewed a trusted UI. HMAC authenticates continuation state only. At-most-once fixture write covers this shared SQLite database, not arbitrary external API side effects.",
+  "source_sha256": {
+    "python/elicitation/server.py": "a160935d7c759027dfe0037f0ee8d1c1c59d0f886b3d14654a8f2cf3825a96f6",
+    "python/elicitation/proxy.py": "935efe2b193b01e30458371f7e9284d4326078562c69a9dcdf8d72ae421ce487",
+    "python/elicitation/check.py": "fd03d3ce3daa58bf30983ff5ac736d2f6baf02b1c8b66899af6fcbd2f8322d82"
+  }
+}

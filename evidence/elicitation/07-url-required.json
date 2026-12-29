@@ -1,0 +1,70 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:18100/mcp",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "connect_account",
+      "Authorization": "Bearer <redacted>"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 66,
+      "method": "tools/call",
+      "params": {
+        "name": "connect_account",
+        "arguments": {},
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {},
+              "url": {}
+            }
+          },
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "llmclient-local-test",
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "server": "BaseHTTP/0.6 Python/3.14.7, uvicorn",
+      "date": "Tue, 29 Dec 2026 15:21:15 GMT, Tue, 29 Dec 2026 15:21:15 GMT",
+      "content-type": "application/json",
+      "x-instance-id": "A",
+      "content-length": "866"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 66,
+      "result": {
+        "inputRequests": {
+          "connect_account": {
+            "method": "elicitation/create",
+            "params": {
+              "message": "Connect the local fixture account in the browser. Opening this link does not finish sign-in.",
+              "mode": "url",
+              "url": "http://127.0.0.1:18100/connect?flow=CiyA-1dFgENzxRWh0yYvgziE"
+            }
+          }
+        },
+        "requestState": "eyJhcmdzIjoiNDQxMzZmYTM1NWIzNjc4YTExNDZhZDE2ZjdlODY0OWU5NGZiNGZjMjFmZTc3ZTgzMTBjMDYwZjYxY2FhZmY4YSIsImV4cCI6MTc5ODU1Nzc5NSwiZmxvdyI6IkNpeUEtMWRGZ0VOenhSV2gweVl2Z3ppRSIsImlhdCI6MTc5ODU1NzY3NSwibWV0aG9kIjoidG9vbHMvY2FsbCIsIm5vbmNlIjoibmc5c1A4cF9CYjlzc0t6Q3oyVlo1My0zIiwic3RhZ2UiOiJjb25uZWN0X2FjY291bnQiLCJzdWJqZWN0IjoiYWxpY2UiLCJ0b29sIjoiY29ubmVjdF9hY2NvdW50IiwidiI6MX0._YdjE8Sqvfj1u9GUmWhGPEX3hEHLXC0HFlWqkiDaAso",
+        "resultType": "input_required",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "Project archive MRTR fixture",
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  }
+}

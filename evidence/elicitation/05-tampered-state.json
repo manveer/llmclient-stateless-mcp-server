@@ -1,0 +1,80 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:18100/mcp",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream",
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "archive_project",
+      "Authorization": "Bearer <redacted>"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "archive_project",
+        "arguments": {
+          "query": "Atlas"
+        },
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+          "io.modelcontextprotocol/clientCapabilities": {
+            "elicitation": {
+              "form": {},
+              "url": {}
+            }
+          },
+          "io.modelcontextprotocol/clientInfo": {
+            "name": "llmclient-local-test",
+            "version": "1.0.0"
+          }
+        },
+        "requestState": "eyJhcmdzIjoiMmU5MWE4ZDcwOWRlZjQxZGYwNDQxY2ZiNzUwNDM4M2Q5NmMzNjE4MWUzNmNiNGU2NTU2MzFkYTUxOWQ4MjFlMCIsImV4cCI6MTc5ODU1Nzc5MywiZmxvdyI6IlQ2bDg2OUw3Y3FxbWU0Szl6bGlJd1hCUiIsImlhdCI6MTc5ODU1NzY3MywibWF0Y2hlcyI6W3siaWQiOiJhdGxhcy1hcGkiLCJuYW1lIjoiQXRsYXMgQVBJIiwidmVyc2lvbiI6MX0seyJpZCI6ImF0bGFzLW1vYmlsZSIsIm5hbWUiOiJBdGxhcyBtb2JpbGUiLCJ2ZXJzaW9uIjoxfSx7ImlkIjoiYXRsYXMtd2ViIiwibmFtZSI6IkF0bGFzIHdlYiIsInZlcnNpb24iOjF9XSwibWV0aG9kIjoidG9vbHMvY2FsbCIsIm5vbmNlIjoiSklJdlZTMUhma0dXMTk5akpmM3NCZHkzIiwic3RhZ2UiOiJjaG9vc2VfcHJvamVjdCIsInN1YmplY3QiOiJhbGljZSIsInRvb2wiOiJhcmNoaXZlX3Byb2plY3QiLCJ2IjoxfQ.nSVoUDlk5zu1lMzw_M59t6PIIkyaINQAhlwfnJ-obT4x",
+        "inputResponses": {
+          "choose_project": {
+            "action": "accept",
+            "content": {
+              "project_id": "atlas-api"
+            }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "server": "BaseHTTP/0.6 Python/3.14.7, uvicorn",
+      "date": "Tue, 29 Dec 2026 15:21:13 GMT, Tue, 29 Dec 2026 15:21:12 GMT",
+      "content-type": "application/json",
+      "x-instance-id": "A",
+      "content-length": "414"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\": \"Invalid, expired or mismatched requestState; start archive_project again.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": true,
+        "resultType": "complete",
+        "structuredContent": {
+          "error": "Invalid, expired or mismatched requestState; start archive_project again."
+        },
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "Project archive MRTR fixture",
+            "version": "1.0.0"
+          }
+        }
+      }
+    }
+  }
+}
