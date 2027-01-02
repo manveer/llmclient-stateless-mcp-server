@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "description": "Look up the status and runbook for the payments or search fixture.",
+      "inputSchema": {
+        "properties": {
+          "environment": {
+            "default": "production",
+            "enum": [
+              "staging",
+              "production"
+            ],
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "service"
+        ],
+        "type": "object"
+      },
+      "name": "lookup_service",
+      "outputSchema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      }
+    }
+  ]
+}
